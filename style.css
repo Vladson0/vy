@@ -1,0 +1,107 @@
+/* Fundo com degradê animado */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(-45deg, #0f2027, #5d20be, #1b057e, #7495ff);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+/* Header */
+header {
+    padding: 20px;
+    animation: fade 2s;
+}
+
+@keyframes fade {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+/* Botões */
+button {
+    margin: 10px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #18038f;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #5100d4;
+}
+
+/* Música */
+.btn-musica {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+}
+
+/* Galeria */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    justify-items: center;
+}
+
+.galeria img,
+.galeria video {
+    width: 100%;
+    max-width: 200px;
+    height: 200px; /* 🔥 tamanho fixo igual pra todos */
+    object-fit: cover; /* não deforma */
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.galeria img:hover,
+.galeria video:hover {
+    transform: scale(1.05);
+}
+
+/* Pokémon */
+.pokemon {
+    position: fixed;
+    bottom: 10px;
+    left: -150px;
+    width: 120px;
+    animation: correr 12s linear infinite;
+}
+
+@keyframes correr {
+    from {left:-150px}
+    to {left:110%}
+}
+
+/* Cursor */
+.cursor {
+    width: 15px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+}
+
+/* Responsivo */
+@media(max-width:600px){
+    h1 {font-size: 24px;}
+    .galeria img {height: 120px;}
+}
